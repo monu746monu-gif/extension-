@@ -1,0 +1,23 @@
+{
+    "manifest_version": 3,
+    "name": "Smart Mail Notifier",
+    "version": "1.0",
+    "description": "Shows alerts for important emails",
+    
+    "permissions": ["notifications", "storage"],
+  
+    "background": {
+      "service_worker": "background.js"
+    },
+  
+    "action": {
+      "default_popup": "popup.html"
+    },
+  
+    "content_scripts": [
+      {
+        "matches": ["https://mail.google.com/*"],
+        "js": ["content.js"]
+      }
+    ]
+  }
